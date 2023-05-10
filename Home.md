@@ -17,6 +17,3 @@
     2. Declan McMahon
     3. Lachlan Edwards
     4. Riley Mosca
-
-<!-- Redirected link back to contents -->
-### Click **[here](contents.md)** to access the project contents.
