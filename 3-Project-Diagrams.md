@@ -1,0 +1,28 @@
+# Project Diagrams
+
+## Project Block Diagram
+This block diagram outlines the entire system architecture. The pedal data will be processed internally on the PC, with data being written to the serial port of the NRF52840 Dongle $^{1}$ . This Dongle $^{1}$ will communicate with the ESP32-C3 over BLE, sending the HID instructions. The ESP32-C3 will send these instructions to the ST Micro B-L475E-IOT1A Discovery, which will process the pedal data, to control the motor drivers, whilst it is calculating ToF data to be sent back to the ESP32-C3 across full-duplex UART protocol. The ESP32-C3 will now receive the positional data $^{3}$ from UART and transmit this to the other NRF52840 Dongle $^{2}$ over BLE. This NRF52840 Dongle will now read this data over BLE, and write the data to serial to the PC. The PC will now utilise developed libraries to filter and fit the data (with use of ML and mathematics/trigonometry). This will then be written to the [Tago Web Server](https://tago.io/) where it will be published and formatted accordingly on a Web Dashboard. 
+
+<p align="center">
+  <img src=https://github.com/CSSE4011-projects/odin-red/blob/main/wiki/sys_block_diagram_csse4011_odin_red.png alt="Block Diagram of System" height=1000/>
+</p>
+
+
+
+## System & Sensor Integration
+This schematic diagram outlines how the ST Micro B-L475E-IOT1A Discovery Kit interfaces with the ToF sensors, Magnetometer, Gyroscope and the ESP32-C3 Dev Kit. Outlining clearly which GPIO pins are utilised, and where specified, onboard components are used.
+
+<p align="center">
+  <img src=https://github.com/CSSE4011-projects/odin-red/blob/main/wiki/system_integration_csse4011_odin_red.png alt="Block Diagram of System" height=600/>
+</p>
+
+
+
+## Message Protocol Diagram
+This protocol diagram indicates the communication from between the Dongle One $^{1}$ and the ESP32-C3 as well as the ESP32-C3 and Dongle Two $^{2}$. This will detail the immediate communication steps, establishing a connection, data sharing, and terminating a connection.
+[[]]
+
+<br/> <br/>
+$^{1}$ NRF52840 Dongle #1 <br/>
+$^{2}$ NRF5284 Dongle #2 <br/>
+$^{3}$ Coarse data, not refined with ML
