@@ -33,14 +33,11 @@ Controls feel responsive, and vehicle moves at speeds proportional to pedal inpu
 
 <!-- TODO - ADD SOME LIMITATIONS OF THE MODEL -->
 ## **Project Limitations**
-**1. ABC**
-XYZ
+**1. ToF Sensor Range**
+The Time of FLight (ToF) sensor is limited to a 4 metre range, which is sufficient for this application, however, if scaling the project, ToF sensors with longer ranges may be necessary.
 
-**2. ABC**
-XYZ
+**2. Position Tracking**
+The position tracking of the rover is conditional on a fixed boundary around the rover, as the ToF sensors will need this to measure appropriate distances. Unfortunately, this boundary needs to have known dimensions if meaningful x and y positional data is to be determined, therefore, this functionality only remains effective in a closed/ fixed boundary setup.
 
-**3. ABC**
-XYZ
-
-**4. ABC**
-XYZ
+**3. Angle detection**
+As the rover rotates within the boundary, the x and y positional values need to consider the angle, therefore the model needs to keep track of the angle with the magnetometer and gyroscope to find the corresponding x and y components to the hypotenuse (distance to the wall, when the rover is angled). This is not necessarily a limitation to the model, but it means further calculation is required to provide an accurate result
