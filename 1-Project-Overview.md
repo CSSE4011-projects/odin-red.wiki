@@ -1,4 +1,4 @@
-# Project Overview
+# Overview
 Control of a small rover utilising a USB Foot Pedal interface. With instructions sent to the rover over bluetooth low energy (BLE). Localize positon using Time-of-flight (ToF) sensors, and track heading using magnetometer and Kalman filter. <br></br>
 
 ## **Equipment**
@@ -40,4 +40,4 @@ The Time of FLight (ToF) sensor is limited to a 4 metre range, which is sufficie
 The position tracking of the rover is conditional on a fixed boundary around the rover, as the ToF sensors will need this to measure appropriate distances. Unfortunately, this boundary needs to have known dimensions if meaningful x and y positional data is to be determined, therefore, this functionality only remains effective in a closed/ fixed boundary setup.
 
 **3. Angle detection**
-As the rover rotates within the boundary, the x and y positional values need to consider the angle, therefore the model needs to keep track of the angle with the magnetometer and gyroscope to find the corresponding x and y components to the hypotenuse (distance to the wall, when the rover is angled). This is not necessarily a limitation to the model, but it means further calculation is required to provide an accurate result
+Given that the rover is not guaranteed to be at the same angular position during operation, it's important to consider the angle in the distance calculations. When the rover rotates, the sensors on every face of the micro-controller, are now no longer directly perpendicular to the surface of the boundary. Therefore, it is necessary to calculate the individual x and y components given the distance from the ToF (the hypotenuse). This requires additional usage of a Gyroscope and/ or Magnetometer to track the angular drift, to accurately correct the x and y positions. This is extra computation and complexity, and needs to be adjusted correctly to provide meaningful results.
