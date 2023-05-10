@@ -22,6 +22,18 @@ This schematic diagram outlines how the ST Micro B-L475E-IOT1A Discovery Kit int
 This protocol diagram indicates the communication from between the Dongle One $^{1}$ and the ESP32-C3 as well as the ESP32-C3 and Dongle Two $^{2}$. This will detail the immediate communication steps, establishing a connection, data sharing, and terminating a connection.
 [[]]
 
+```mermaid
+sequenceDiagram
+
+    AHU->>+SCU: PRE | REQ | len | DEV_ID
+
+    SCU->>-AHU: PRE | RESP | len | VALUE
+
+    AHU->>+SCU: PRE | REQ | len | DEV_ID
+
+    SCU->>-AHU: PRE | RESP | len | VALUE
+```
+
 <br/> <br/>
 $^{1}$ NRF52840 Dongle #1 <br/>
 $^{2}$ NRF5284 Dongle #2 <br/>
