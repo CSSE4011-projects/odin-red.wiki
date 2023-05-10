@@ -19,6 +19,7 @@ These values (x and y positions) will be filtered utilising the Kalman Filter, t
 **Left Pedal Control**
 - Forward controls the forward movement of the two left wheels of the rover
 - Backward controls the backward movement of the two left wheels of the rover. <br/>
+
 **Right Pedal Control**
 - Forward controls the forward movement of the two right wheels of the rover
 - Backward controls the backward movement of the two right wheels of the rover.
