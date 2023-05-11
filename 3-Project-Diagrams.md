@@ -25,24 +25,38 @@ This protocol diagram indicates the communication from between the Dongle One $^
 ### NRF52840 Dongle $^{1}$ to ESP32-C3
 ```mermaid
 sequenceDiagram
-
-    DONGLE-1->>+ESP32-C3: PRE | REQ | len | DEV_ID
-
-    ESP32-C3->>+DONGLE-1: PRE | RESP | len | VALUE
-
-    DONGLE-1->>+ESP32-C3: PRE | REQ | len | DEV_ID
-
-    ESP32-C3->>+DONGLE-1: PRE | RESP | len | VALUE
+    DONGLE-1->>+DONGLE-1: Initialise BLE
+    ESP32-C3->>+ESP32-C3: Initialise BLE
+    DONGLE-1->>+ESP32-C3: Start scanning
+    ESP32-C3->>+DONGLE-1: Start advertising
+    DONGLE-1->>+ESP32-C3: Initiate connection, stop scanning
+    ESP32-C3->>+DONGLE-1: Confirm connection, stop advertising
+    DONGLE-1->>+ESP32-C3: Transmit HCI data packet
+    ESP32-C3->>+DONGLE-1: Receive HCI data packet
+    ESP32-C3->>+ESP32-C3: Filter & process HCI data packet
+    DONGLE-1->>+ESP32-C3: ...
+    ESP32-C3->>+DONGLE-1: ...
+    ESP32-C3->>+DONGLE-1: Disconnect from Dongle
+    DONGLE-1->>+ESP32-C3: Disconnect from ESP32-C3
 ```
 
 ### ESP32-C3 to NRF52840 Dongle $^{2}$
 ```mermaid
 sequenceDiagram
+    DONGLE-2->>+DONGLE-2: Initialise BLE
+    ESP32-C3->>+ESP32-C3: Initialise BLE
+    DONGLE-2->>+ESP32-C3: Start scanning
+    ESP32-C3->>+DONGLE-2: Start advertising
+    DONGLE-2->>+ESP32-C3: Initiate connection, stop scanning
+    ESP32-C3->>+DONGLE-2: Confirm connection, stop advertising
+    ESP32-C3->>+DONGLE-2: Transmit HCI Data Packet
+    DONGLE-2->>+ESP32-C3: Receive HCI Data Packet
+    DONGLE-2->>+DONGLE-2: Filter & process HCI data packet
+    ESP32-C3->>+DONGLE-2: ...
+    DONGLE-2->>+ESP32-C3: ...
+    ESP32-C3->>+DONGLE-2: Disconnect from Dongle
+    DONGLE-2->>+ESP32-C3: Disconnect from ESP32-C3
 
-    ESP32-C3->>+DONGLE-2: PRE | RESP | len | VALUE
-    DONGLE-2->>+ESP32-C3: PRE | REQ | len | DEV_ID
-    ESP32-C3->>+DONGLE-2: PRE | RESP | len | VALUE
-    DONGLE-2->>+ESP32-C3: PRE | REQ | len | DEV_ID
 ```
 
 <br/> <br/>
