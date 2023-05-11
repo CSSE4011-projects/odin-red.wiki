@@ -8,7 +8,7 @@ The rover will be tracked utilising a number of sensors, namely, the Time of Fli
 
 Since we have four (4) Time of Flight sensors, we will have 4 distances to the walls, for all faces of the rover, these will be $d_1, \space d_2, \space d_3 \space and \space d_4 $, where each distance is at an angle $\theta$ from the horizontal. For each distance (and angle), the calculations of the possible x and y locations are given as:
 
-1.  $\space y_d = d sin(\theta), \space x_d = d cos(\theta)$
+*  $\space y_d = d sin(\theta), \space x_d = d cos(\theta)$
 
 This provides two 'lines' that the rover could be located on (for each distance). The point where all four distances have an intersecting 'line' (the possible locations for each distance all agree on a single point), is where the rover is located.
 
