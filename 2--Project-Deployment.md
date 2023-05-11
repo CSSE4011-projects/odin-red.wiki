@@ -4,15 +4,15 @@
 The rover will be deployed with a 2 metre by 2 metre grid, and this is the only configured region of operation for the rover. This rover will be pedal controlled, and these controls will be sent to the rover using BLE communication. The rover will then respond to these instructions and move accordingly. 
 
 ## **Rover Tracking**
-The rover will be tracked utilising a number of sensors, namely, the Time of Flight (ToF) and magentometer sensors. These sensors provide us with distance to the closest barrier, and the angle of rotation, allowing the relative x and y position to be calculated through trigonometry.
+The rover will be tracked utilising a number of sensors, namely, the Time of Flight (ToF) and magnetometer sensors. These sensors provide us with distance to the closest barrier, and the angle of rotation, allowing the relative x and y position to be calculated through trigonometry.
 
-Since we have four (4) Time of Flight sensors, we will have 4 distances to the walls, for all faces of the rover, these will be $d_1, \space d_2, \space d_3 \space and \space d_1 $, where each distance is at an anlgle $\theta$ from the horizontal, therefore, the calculations of the corresponding x and y components are given as:
+Since we have four (4) Time of Flight sensors, we will have 4 distances to the walls, for all faces of the rover, these will be $d_1, \space d_2, \space d_3 \space and \space d_4 $, where each distance is at an angle $\theta$ from the horizontal. For each distance (and angle), the calculations of the possible x and y locations are given as:
 
-1.  $\space y_1 = d_1 sin(\theta), \space y_2 = d_2 sin(\theta)$
+1.  $\space y_d = d sin(\theta), \space x_d = d cos(\theta)$
 
-2. $\space x_1 = d_3 sin(\theta), \space  x_2 = d_4 sin(\theta)$ </br>
+This provides two 'lines' that the rover could be located on (for each distance). The point where all four distances have an intersecting 'line' (the possible locations for each distance all agree on a single point), is where the rover is located.
 
-These values (x and y positions) will be filtered utilising the Kalman Filter, to provide more accurate and reliable positioning data.
+The angle calculated from the magnetometer sensors will be filtered utilising data fusion with values from the gyroscope, to provide more accurate and reliable positioning data. With both the angle and the distance data (from the ToF sensors), localization of the rover will be achieved.
 
 
 ## **Rover Pedal Control**
