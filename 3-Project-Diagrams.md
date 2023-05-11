@@ -59,6 +59,22 @@ sequenceDiagram
 
 ```
 
+## System Flow Charts:
+### Pedal to PC Interface
+
+<p align="center">
+  <img src=https://github.com/CSSE4011-projects/odin-red/blob/main/wiki/flowcharts/python_nrf_fid_1_5.png alt="FID2-5" height=750/>
+</p>
+
+### NRF52840 Dongle #1 to ESP32-C3
+
+<p align="center">
+  <img src=https://github.com/CSSE4011-projects/odin-red/blob/main/wiki/flowcharts/nrf_fid_2_5.png alt="FID1-5" height=750/>
+</p>
+
+
+
+
 <br/> <br/>
 ____$^{1}$ NRF52840 Dongle #1 <br/>____
 ____$^{2}$ NRF5284 Dongle #2 <br/>____
