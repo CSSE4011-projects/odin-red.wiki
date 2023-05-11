@@ -3,12 +3,12 @@ Control of a small rover utilising a USB Foot Pedal interface. With instructions
 
 ## **Equipment**
 1. 1x Saitek flight rudder pedals
-2. 1x Motor driver (TBC)
+2. 1x Sparkfun Qwiic motor driver 
 3. 1x Rover kit
 4. ST Micro B-L475E-IOT1A Discovery Kit
 5. 2x Nordic Semiconductor NRF52840 USB dongles
 6. 1x ESP32-C3 Microcontroller
-7. 4x Laser Time of Flight (ToF) sensors (TBC) <br></br>
+7. 4x VL53L1X Laser Time of Flight (ToF) sensors (TBC) <br></br>
 
 
 **Key Performance Indicators (KPIs)**
