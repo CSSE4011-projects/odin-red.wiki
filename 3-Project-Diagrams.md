@@ -48,4 +48,3 @@ sequenceDiagram
 <br/> <br/>
 ____$^{1}$ NRF52840 Dongle #1 <br/>____
 ____$^{2}$ NRF5284 Dongle #2 <br/>____
-____$^{3}$ Coarse data, not refined with ML____
