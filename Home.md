@@ -40,7 +40,7 @@ Lachlan will be utilising the ESP32-C3 as a central node that will be receiving 
 Riley will be utilising the pedals and the first NRF52840 Dongle. The pedal will be sending HID data to the PC via USB, and the PC will then process these values and write them to the Serial port of the NRF52840 Dongle. The Dongle will read the values in serial, and store them in a HCI packet to be transferred across to the ESP32-C3 for transmission to the STM32.
 
 <p align="center">
-  <img src=https://github.com/CSSE4011-projects/odin-red/blob/main/wiki/riley_mosca.jpg alt="Riley" height=300 width=300/>
+  <img src=https://github.com/CSSE4011-projects/odin-red/blob/main/wiki/riley_mosca.jpg alt="Riley" height=400 width=300/>
 </p>
 
 
