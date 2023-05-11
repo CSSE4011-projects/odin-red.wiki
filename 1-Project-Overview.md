@@ -15,8 +15,8 @@ Control of a small rover utilising a USB Foot Pedal interface. With instructions
 1. **Control response time**
 Target less than one second for pedal input value change to effect noticeable change to vehicle speed or direction. 
 
-2. ** Localization accuracy**
-Rover localization should be accurate to 15cm in x and y directions, at all points on the grid. 
+2. **Localisation accuracy**
+Rover localisation should be accurate to 15cm in x and y directions, at all points on the grid. 
 
 3. **Heading accuracy**
 Rover heading (direction) relative to middle-top part of grid, is tracked continuously and accurate to 10 degrees. 
