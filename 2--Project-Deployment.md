@@ -10,6 +10,8 @@ Since we have four (4) Time of Flight sensors, we will have 4 distances to the w
 
 *  $\space y_d = d sin(\theta), \space x_d = d cos(\theta)$
 
+(These values are then mapped differently depending on which trigonometric quadrant the angle lies in).
+
 This provides two 'lines' that the rover could be located on (for each distance). The point where all four distances have an intersecting 'line' (the possible locations for each distance all agree on a single point), is where the rover is located.
 
 The angle calculated from the magnetometer sensors will be filtered utilising data fusion with values from the gyroscope, to provide more accurate and reliable positioning data. With both the angle and the distance data (from the ToF sensors), localization of the rover will be achieved.
