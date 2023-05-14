@@ -40,3 +40,6 @@ The position tracking of the rover is conditional on a fixed boundary around the
 
 **3. Angle detection**
 Given that the rover is not guaranteed to be at the same angular position during operation, it's important to consider the angle in the distance calculations. When the rover rotates, the sensors on every face of the micro-controller, are now no longer directly perpendicular to the surface of the boundary. Therefore, it is necessary to calculate the individual x and y components given the distance from the ToF (the hypotenuse). This requires additional usage of a Gyroscope and/ or Magnetometer to track the angular drift, to accurately correct the x and y positions. This is extra computation and complexity, and needs to be adjusted correctly to provide meaningful results.
+
+**4. Ambient Lighting**
+The TOF sensors used for this project (VL53L1X) reduce performance as the ambient lighting of the room increases. This may pose limitations to localization if operating the rover in bright conditions.
