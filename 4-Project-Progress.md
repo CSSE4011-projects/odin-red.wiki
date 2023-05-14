@@ -17,5 +17,13 @@ python3 test_pos_trig.py
 
 **3. 11th May 2023**
 
-* Implemented functionality on the disco_l475_iot1 board to calculate the angle (relative to North) using magnetometer values. Uses sensor fusion with gyroscope values to accurately track angle movement. Also identified appropriate scalers and offsets to calibrate the magnetometer and gyroscope sensor readings.
+* Implemented functionality on the disco_l475_iot1 board to calculate the angle (relative to North) using magnetometer values. Uses sensor fusion with gyroscope values to accurately track angle movement. Also identified appropriate scalers and offsets to calibrate the magnetometer and gyroscope sensor readings. Note: required correction of an error in the Zephyr lis3mdl driver (see git for detailed description of driver correction).
 * Implemented functionality on the disco_l475_iot1 board to use the onboard TOF sensor (VL53L0X). This sensor uses a slightly different driver to the desired sensors for this project (VL53L1X), and functionality still needs to be implemented for the VL53L1X.
+
+**4. 12th May 2023**
+
+* Implemented functionality on the disco_l475_iot1 board to use an external VL53L1X sensor. Required slight modification of the Zephyr vl53l1x driver due to errors in the existing implementation - detailed description of driver updates in git.
+
+**5. 13th May 2023**
+
+* Implemented functionality to use multiple external VL53L1X sensors with the disco_l475_iot1. Since the sensors will use the same I2C bus and they share the same address, functionality was implemented to reconfigure the I2C address for each sensor on startup. Since this needed to be done on startup and the existing Zephyr driver did not include this functionality, it had to be rewritten to account for this. See the git code for a detailed description of changes made.
