@@ -27,3 +27,12 @@ python3 test_pos_trig.py
 **5. 13th May 2023**
 
 * Implemented functionality to use multiple external VL53L1X sensors with the disco_l475_iot1. Since the sensors will use the same I2C bus and they share the same address, functionality was implemented to reconfigure the I2C address for each sensor on startup. Since this needed to be done on startup and the existing Zephyr driver did not include this functionality, it had to be rewritten to account for this. See the git code for a detailed description of changes made.
+
+**6. 18th May 2023**
+
+* Set up serial communication between the disco board and the ESP.
+* Successfully tested motor driver code on the rover.
+
+**7. 19th May 2023**
+
+* Wired up all four ToF sensors and successfully tested all four at the same time.
