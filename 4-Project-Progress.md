@@ -36,3 +36,19 @@ python3 test_pos_trig.py
 **7. 19th May 2023**
 
 * Wired up all four ToF sensors and successfully tested all four at the same time.
+
+**8. 21st May 2023**
+
+* Tested localisation with ToF sensors and angle reading.
+* Mostly accurate, some interfere with the floor.
+* Achieved 2-way BLE communications between ESP and NRF.
+
+**9. 24th May 2023**
+
+* Raised sensor height and tested localisation again.
+* Tested sending communication data and position data over BLE
+* Tested driving rover with pedals.
+
+**10. 25th May 2023**
+
+* Tested localisation with web dashboard.
